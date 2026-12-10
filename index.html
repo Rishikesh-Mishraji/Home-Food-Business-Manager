@@ -283,118 +283,110 @@
                 grid-column: 1/-1
             }
         }
-    
-.login-screen {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background: #f5f6f8;
-}
 
-.login-card {
-    width: 100%;
-    max-width: 400px;
-    background: white;
-    padding: 28px;
-    border-radius: 14px;
-    box-shadow: 0 4px 20px #00000012;
-}
+        .login-screen {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #f5f6f8;
+        }
 
-.login-card h2 {
-    text-align: center;
-    margin-bottom: 8px;
-}
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px #00000012;
+        }
 
-.login-card p {
-    color: #667085;
-    text-align: center;
-    margin-bottom: 20px;
-}
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
 
-.login-card form {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-}
+        .login-card p {
+            color: #667085;
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-.login-card button {
-    width: 100%;
-    padding: 12px;
-}
+        .login-card form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
 
-body:not(.logged-in) > header,
-body:not(.logged-in) > nav,
-body:not(.logged-in) > main,
-body:not(.logged-in) > footer {
-    display: none;
-}
+        .login-card button {
+            width: 100%;
+            padding: 12px;
+        }
 
-body.logged-in #loginScreen {
-    display: none;
-}
+        body:not(.logged-in)>header,
+        body:not(.logged-in)>nav,
+        body:not(.logged-in)>main,
+        body:not(.logged-in)>footer {
+            display: none;
+        }
 
+        body.logged-in #loginScreen {
+            display: none;
+        }
     </style>
 </head>
 
 <body>
-    
-<div id="loginScreen" class="login-screen">
-    <div class="login-card">
-        <h2>Thekua Business Manager</h2>
-        <p>Login to access your business dashboard.</p>
 
-        <form id="loginForm">
-            <div>
-                <label>Email Address</label>
-                <input type="email" id="loginEmail"
-                       placeholder="Enter email" required>
-            </div>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h2>Thekua Business Manager</h2>
+            <p>Login to access your business dashboard.</p>
 
-            <div>
-                <label>Password</label>
-                <input type="password" id="loginPassword"
-                       placeholder="Enter password" required>
-            </div>
+            <form id="loginForm">
+                <div>
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter email" required>
+                </div>
 
-            <button type="submit" id="loginBtn">
-                Login
-            </button>
-        </form>
+                <div>
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
 
-        <p id="loginMessage"></p>
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
+            </form>
+
+            <p id="loginMessage"></p>
+        </div>
     </div>
-</div>
 
-<header>
-  <div>
-    <h1>Home Food Business Manager</h1>
-    <p>Business tracker · Cloud synced data</p>
-  </div>
+    <header>
+        <div>
+            <h1>Home Food Business Manager</h1>
+            <p>Business tracker · Cloud synced data</p>
+        </div>
 
-  <div class="actions">
-    <span id="userInfo"></span>
+        <div class="actions">
+            <span id="userInfo"></span>
 
-    <button class="secondary" id="backupBtn">
-      Download backup
-    </button>
+            <button class="secondary" id="backupBtn">
+                Download backup
+            </button>
 
-    <button class="secondary" id="restoreBtn">
-      Restore backup
-    </button>
+            <button class="secondary" id="restoreBtn">
+                Restore backup
+            </button>
 
-    <button class="secondary" id="logoutBtn">
-      Logout
-    </button>
+            <button class="secondary" id="logoutBtn">
+                Logout
+            </button>
 
-    <input
-      id="restoreFile"
-      type="file"
-      accept=".json,application/json"
-      hidden
-    >
-  </div>
-</header>
+            <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+        </div>
+    </header>
     <nav id="nav">
         <button class="active" data-tab="dashboard">Dashboard</button><button data-tab="materials">Raw
             Materials</button>
@@ -442,9 +434,9 @@ body.logged-in #loginScreen {
                     <div><label>Purchase date</label><input name="date" type="date" required></div>
                     <div><label>Supplier / note</label><input name="note" placeholder="Optional"></div>
                     <div class="form-actions">
-    <button type="submit" id="savePurchaseBtn">Save purchase</button>
-    <button type="button" id="cancelPurchase" hidden>Cancel</button>
-</div>
+                        <button type="submit" id="savePurchaseBtn">Save purchase</button>
+                        <button type="button" id="cancelPurchase" hidden>Cancel</button>
+                    </div>
                 </form>
             </div>
             <div class="card section">
@@ -453,7 +445,7 @@ body.logged-in #loginScreen {
                 <div id="materialTable"></div>
             </div>
             <div class="card section">
-                <div class="row">Used  (grams or ml)
+                <div class="row">Used (grams or ml)
                     <strong>Purchase History (Date Wise)</strong>
                     <span class="muted">Edit or delete previous purchases</span>
                 </div>
@@ -467,18 +459,14 @@ body.logged-in #loginScreen {
                     <div><label>Date</label><input name="date" type="date" required></div>
                     <div><label>Note</label><input name="note"></div>
                     <div class="form-actions">
-    <button type="submit" id="saveExpenseBtn">
-        Save expense
-    </button>
+                        <button type="submit" id="saveExpenseBtn">
+                            Save expense
+                        </button>
 
-    <button
-        type="button"
-        id="cancelExpense"
-        class="secondary"
-        hidden>
-        Cancel Edit
-    </button>
-</div>
+                        <button type="button" id="cancelExpense" class="secondary" hidden>
+                            Cancel Edit
+                        </button>
+                    </div>
                 </form>
                 <div id="expenseTable"></div>
             </div>
@@ -546,30 +534,30 @@ body.logged-in #loginScreen {
             <div class="card section">
                 <form id="saleForm">
                     <div>
-    <label>Product</label>
-    <select name="product">
-        <option>Thekua</option>
-        <option>Khasta</option>
-    </select>
-</div>
+                        <label>Product</label>
+                        <select name="product">
+                            <option>Thekua</option>
+                            <option>Khasta</option>
+                        </select>
+                    </div>
 
-<div>
-    <label>Sale Type</label>
-    <select name="saleType" id="saleType">
-        <option value="grams">Grams</option>
-        <option value="pieces">Pieces</option>
-    </select>
-</div>
+                    <div>
+                        <label>Sale Type</label>
+                        <select name="saleType" id="saleType">
+                            <option value="grams">Grams</option>
+                            <option value="pieces">Pieces</option>
+                        </select>
+                    </div>
 
-<div>
-    <label>Sale date</label>
-    <input name="date" type="date" required>
-</div>
+                    <div>
+                        <label>Sale date</label>
+                        <input name="date" type="date" required>
+                    </div>
 
-<div>
-    <label id="qtyLabel">Quantity sold (grams)</label>
-    <input name="qty" type="number" min="1" step="any" required>
-</div>
+                    <div>
+                        <label id="qtyLabel">Quantity sold (grams)</label>
+                        <input name="qty" type="number" min="1" step="any" required>
+                    </div>
 
                     <div><label>Revenue received (₹)</label><input name="revenue" type="number" min="0" step="0.01"
                             required></div>
@@ -607,23 +595,19 @@ body.logged-in #loginScreen {
             <h2>Settings & data safety</h2>
             <div class="notice">This first version is a local browser app, not cloud synced. Keep backups. Restoring a
                 backup replaces the current app data.</div>
-                <div class="card section">
-    <strong>Low Stock Alert Settings</strong>
+            <div class="card section">
+                <strong>Low Stock Alert Settings</strong>
 
-    <div style="margin-top:10px">
-        <label>Alert when stock goes below (g/ml)</label>
+                <div style="margin-top:10px">
+                    <label>Alert when stock goes below (g/ml)</label>
 
-        <input
-            type="number"
-            id="lowStockLimit"
-            value="200"
-            min="1">
-    </div>
+                    <input type="number" id="lowStockLimit" value="200" min="1">
+                </div>
 
-    <p class="muted">
-        Example: 200 means warning will show when any material falls below 200 g/ml.
-    </p>
-</div>
+                <p class="muted">
+                    Example: 200 means warning will show when any material falls below 200 g/ml.
+                </p>
+            </div>
             <div class="card section">
                 <strong>Labour costing</strong>
                 <p class="muted">Owner labour is included in estimated batch cost when you enter an hourly rate. It is
@@ -647,274 +631,258 @@ body.logged-in #loginScreen {
 
         const SUPABASE_URL = 'https://cfniwbkiuhbnkefdwwvt.supabase.co';
 
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_huLkqeHqLaWzTZ97DL6csg_Ih8wVE1e';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_huLkqeHqLaWzTZ97DL6csg_Ih8wVE1e';
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+        const supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLISHABLE_KEY
+        );
 
-console.log('Supabase connected successfully!');
+        console.log('Supabase connected successfully!');
 
-let currentUser = null;
-let currentRole = null;
-let currentBusinessId = null;
+        let currentUser = null;
+        let currentRole = null;
+        let currentBusinessId = null;
 
-function showLogin() {
-    document.body.classList.remove('logged-in');
-    currentUser = null;
-    currentRole = null;
-    currentBusinessId = null;
-}
-
-async function handleSignedIn(user) {
-    try {
-        const { data: membership, error } = await supabaseClient
-            .from('business_members')
-            .select('business_id, role')
-            .eq('user_id', user.id)
-            .limit(1)
-            .maybeSingle();
-
-        if (error) throw error;
-
-        if (!membership) {
-            alert('You are not a member of any business.');
-            await supabaseClient.auth.signOut();
-            return;
+        function showLogin() {
+            document.body.classList.remove('logged-in');
+            currentUser = null;
+            currentRole = null;
+            currentBusinessId = null;
         }
 
-        currentUser = user;
-        currentRole = membership.role;
-        currentBusinessId = membership.business_id;
-
-        document.body.classList.add('logged-in');
-
-       const userInfo = document.getElementById('userInfo');
-
-if (userInfo) {
-    userInfo.textContent = user.email + ' (' + currentRole + ')';
-}
-
-        if (!db) {
-            db = await openDB();
-        }
-
-        if (!document.querySelector('.ingredient-row')) {
-            addIngredientRow();
-        }
-
-        await refresh();
-
-    } catch (error) {
-        console.error(error);
-        alert('Login setup failed: ' + error.message);
-        await supabaseClient.auth.signOut();
-    }
-}
-
-// Login
-document.getElementById('loginForm').onsubmit = async function(e) {
-    e.preventDefault();
-
-    const btn = document.getElementById('loginBtn');
-    const msg = document.getElementById('loginMessage');
-
-if (!msg) {
-    alert('Login message element missing. Please check login HTML.');
-    return;
-}
-
-    btn.disabled = true;
-    btn.textContent = 'Logging in...';
-    msg.textContent = '';
-
-    try {
-        const email = document.getElementById('loginEmail').value;
-        const password = document.getElementById('loginPassword').value;
-
-        const { data, error } = await supabaseClient.auth
-            .signInWithPassword({ email, password });
-
-        if (error) throw error;
-
-        await handleSignedIn(data.user);
-
-    } catch (error) {
-        msg.textContent = error.message;
-        msg.style.color = '#b42318';
-    } finally {
-        btn.disabled = false;
-        btn.textContent = 'Login';
-    }
-};
-
-// Logout
-document.getElementById('logoutBtn').onclick = async function() {
-    if (!confirm('Do you want to logout?')) return;
-
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-        alert(error.message);
-    } else {
-        showLogin();
-    }
-};
-
-// Restore existing login session
-let handlingLogin = false;
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT' || !session) {
-        handlingLogin = false;
-        showLogin();
-        return;
-    }
-
-    if (
-        (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') &&
-        session.user &&
-        !handlingLogin
-    ) {
-        handlingLogin = true;
-
-        setTimeout(async () => {
+        async function handleSignedIn(user) {
             try {
-                await handleSignedIn(session.user);
-            } finally {
-                handlingLogin = false;
+                const { data: membership, error } = await supabaseClient
+                    .from('business_members')
+                    .select('business_id, role')
+                    .eq('user_id', user.id)
+                    .limit(1)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (!membership) {
+                    alert('You are not a member of any business.');
+                    await supabaseClient.auth.signOut();
+                    return;
+                }
+
+                currentUser = user;
+                currentRole = membership.role;
+                currentBusinessId = membership.business_id;
+
+                document.body.classList.add('logged-in');
+
+                const userInfo = document.getElementById('userInfo');
+
+                if (userInfo) {
+                    userInfo.textContent = user.email + ' (' + currentRole + ')';
+                }
+                if (!document.querySelector('.ingredient-row')) {
+                    addIngredientRow();
+                }
+
+                await refresh();
+
+            } catch (error) {
+                console.error(error);
+                alert('Login setup failed: ' + error.message);
+                await supabaseClient.auth.signOut();
             }
-        }, 0);
-    }
-});
+        }
 
-showLogin();
+        // Login
+        document.getElementById('loginForm').onsubmit = async function (e) {
+            e.preventDefault();
 
-const savedLimit =
-localStorage.getItem('lowStockLimit');
+            const btn = document.getElementById('loginBtn');
+            const msg = document.getElementById('loginMessage');
 
-if (savedLimit) {
+            if (!msg) {
+                alert('Login message element missing. Please check login HTML.');
+                return;
+            }
 
-    const lowStockInput =
-        document.getElementById('lowStockLimit');
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+            msg.textContent = '';
 
-    if (lowStockInput) {
-        lowStockInput.value = savedLimit;
-    }
-}
+            try {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
 
-const lowStockInput =
-document.getElementById('lowStockLimit');
+                const { data, error } = await supabaseClient.auth
+                    .signInWithPassword({ email, password });
 
-if (lowStockInput) {
+                if (error) throw error;
 
-    lowStockInput.addEventListener(
-        'change',
-        function () {
+                await handleSignedIn(data.user);
 
-            localStorage.setItem(
-                'lowStockLimit',
-                this.value
+            } catch (error) {
+                msg.textContent = error.message;
+                msg.style.color = '#b42318';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Login';
+            }
+        };
+
+        // Logout
+        document.getElementById('logoutBtn').onclick = async function () {
+            if (!confirm('Do you want to logout?')) return;
+
+            const { error } = await supabaseClient.auth.signOut();
+
+            if (error) {
+                alert(error.message);
+            } else {
+                showLogin();
+            }
+        };
+
+        // Restore existing login session
+        let handlingLogin = false;
+
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (event === 'SIGNED_OUT' || !session) {
+                handlingLogin = false;
+                showLogin();
+                return;
+            }
+
+            if (
+                (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') &&
+                session.user &&
+                !handlingLogin
+            ) {
+                handlingLogin = true;
+
+                setTimeout(async () => {
+                    try {
+                        await handleSignedIn(session.user);
+                    } finally {
+                        handlingLogin = false;
+                    }
+                }, 0);
+            }
+        });
+
+        showLogin();
+
+        const savedLimit =
+            localStorage.getItem('lowStockLimit');
+
+        if (savedLimit) {
+
+            const lowStockInput =
+                document.getElementById('lowStockLimit');
+
+            if (lowStockInput) {
+                lowStockInput.value = savedLimit;
+            }
+        }
+
+        const lowStockInput =
+            document.getElementById('lowStockLimit');
+
+        if (lowStockInput) {
+
+            lowStockInput.addEventListener(
+                'change',
+                function () {
+
+                    localStorage.setItem(
+                        'lowStockLimit',
+                        this.value
+                    );
+
+                    refresh();
+                }
             );
 
-            refresh();
         }
-    );
-
-}
-        const DB_NAME = 'homeFoodBusinessDB', DB_VERSION = 1;
-        let db;
+        
         const $ = s => document.querySelector(s);
         const today = () => new Date().toISOString().slice(0, 10);
-        function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = () => { const d = req.result;['purchases', 'expenses', 'batches', 'sales'].forEach(n => { if (!d.objectStoreNames.contains(n)) d.createObjectStore(n, { keyPath: 'id', autoIncrement: true }) }) }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error) }) }
-        function add(store, obj) {
-            return new Promise((res, rej) => {
-                const tx = db.transaction(store, 'readwrite');
-                const r = tx.objectStore(store).add(obj);
-                r.onsuccess = () => res(r.result);
-                r.onerror = () => rej(r.error);
-            });
-        }
         async function addSupabase(store, obj) {
 
-    const payload = {
-        ...obj,
-        owner_id: currentUser.id,
-        business_id: currentBusinessId
-    };
+            const payload = {
+                ...obj,
+                owner_id: currentUser.id,
+                business_id: currentBusinessId
+            };
 
-    if (payload.saleType) {
-        payload.sale_type = payload.saleType;
-        delete payload.saleType;
-    }
+            if (payload.saleType) {
+                payload.sale_type = payload.saleType;
+                delete payload.saleType;
+            }
 
-    const { data, error } =
-        await supabaseClient
-            .from(store)
-            .insert(payload)
-            .select()
-            .single();
+            const { data, error } =
+                await supabaseClient
+                    .from(store)
+                    .insert(payload)
+                    .select()
+                    .single();
 
-    if (error) {
-        console.error(error);
-        throw error;
-    }
+            if (error) {
+                console.error(error);
+                throw error;
+            }
 
-    return data;
-}
-async function all(store) {
+            return data;
+        }
+        async function all(store) {
 
-    const { data, error } =
-        await supabaseClient
-            .from(store)
-            .select('*')
-            .eq('business_id', currentBusinessId);
+            const { data, error } =
+                await supabaseClient
+                    .from(store)
+                    .select('*')
+                    .eq('business_id', currentBusinessId);
 
-    if (error) {
-        console.error(error);
-        return [];
-    }
+            if (error) {
+                console.error(error);
+                return [];
+            }
 
-    return data || [];
-}
- async function update(store, obj) {
+            return data || [];
+        }
+        async function update(store, obj) {
 
-    console.log('UPDATE CALLED', store, obj);
+            console.log('UPDATE CALLED', store, obj);
 
-    const id = obj.id;
+            const id = obj.id;
 
-    const payload = {
-        ...obj
-    };
+            const payload = {
+                ...obj
+            };
 
-    delete payload.id;
+            delete payload.id;
 
-    if (payload.saleType) {
-        payload.sale_type = payload.saleType;
-        delete payload.saleType;
-    }
+            if (payload.saleType) {
+                payload.sale_type = payload.saleType;
+                delete payload.saleType;
+            }
 
-    const { data, error } =
-        await supabaseClient
-            .from(store)
-            .update(payload)
-            .eq('id', id)
-            .eq('business_id', currentBusinessId)
-            .select()
-            .single();
+            const { data, error } =
+                await supabaseClient
+                    .from(store)
+                    .update(payload)
+                    .eq('id', id)
+                    .eq('business_id', currentBusinessId)
+                    .select()
+                    .single();
 
-    if (error) {
-        console.error('UPDATE ERROR', error);
-        throw error;
-    }
+            if (error) {
+                console.error('UPDATE ERROR', error);
+                throw error;
+            }
 
-    console.log('UPDATE SUCCESS', data);
+            console.log('UPDATE SUCCESS', data);
 
-    return data;
-}
-       function clearStore(store) { return new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error) }) }
-        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+            return data;
+        }
+         function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
         function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
         function num(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }) }
         function fmtDate(d) { return d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN') : '—' }
@@ -925,42 +893,44 @@ async function all(store) {
             const mats = {}; p.forEach(x => { let k = x.name.toLowerCase(); mats[k] ??= { name: x.name, qty: 0, cost: 0 }; mats[k].qty += x.qty; mats[k].cost += x.cost });
             const consumed = {}; b.forEach(x => (x.ingredients || []).forEach(i => { let k = i.name.toLowerCase(); consumed[k] = (consumed[k] || 0) + i.qty }));
             const lowLimit = Number(
-    localStorage.getItem('lowStockLimit') || 200
-);
+                localStorage.getItem('lowStockLimit') || 200
+            );
 
-const lowStockList = [];
-            const materialRows = Object.values(mats).map(m => { let used = consumed[m.name.toLowerCase()] || 0, bal = m.qty - used, rate = m.qty ? m.cost / m.qty : 0;
+            const lowStockList = [];
+            const materialRows = Object.values(mats).map(m => {
+                let used = consumed[m.name.toLowerCase()] || 0, bal = m.qty - used, rate = m.qty ? m.cost / m.qty : 0;
                 if (bal < lowLimit) {
 
-    lowStockList.push(
-        `${m.name}: ${num(bal)} g/ml`
-    );
+                    lowStockList.push(
+                        `${m.name}: ${num(bal)} g/ml`
+                    );
 
-} return `<tr><td>${esc(m.name)}</td><td>${num(m.qty)}</td><td>${num(used)}</td><td>${num(bal)}</td><td>${money(rate)} / unit</td><td>${money(Math.max(0, bal) * rate)}</td></tr>` });
+                } return `<tr><td>${esc(m.name)}</td><td>${num(m.qty)}</td><td>${num(used)}</td><td>${num(bal)}</td><td>${money(rate)} / unit</td><td>${money(Math.max(0, bal) * rate)}</td></tr>`
+            });
 
             // Material stock table
-$('#materialTable').innerHTML = table(
-    [
-        'Material',
-        'Purchased (grams or ml)',
-        'Used (grams or ml)',
-        'Balance (grams or ml)',
-        'Avg cost/unit',
-        'Stock value'
-    ],
-    materialRows
-);
+            $('#materialTable').innerHTML = table(
+                [
+                    'Material',
+                    'Purchased (grams or ml)',
+                    'Used (grams or ml)',
+                    'Balance (grams or ml)',
+                    'Avg cost/unit',
+                    'Stock value'
+                ],
+                materialRows
+            );
 
-if (lowStockList.length) {
+            if (lowStockList.length) {
 
-    $('#materialTable').innerHTML += `
+                $('#materialTable').innerHTML += `
         <div class="notice" style="margin-top:15px">
             ⚠ <strong>Low Stock Alert</strong><br>
             ${lowStockList.join('<br>')}
         </div>
     `;
 
-}
+            }
 
             // DATE-WISE PURCHASE SUMMARY
             const dateTotals = {};
@@ -1019,10 +989,10 @@ if (lowStockList.length) {
                 purchaseRows
             );
             $('#expenseTable').innerHTML = table(
-    ['Date','Expense','Amount','Note','Actions'],
-    e.slice()
-    .sort((a,b)=>b.date.localeCompare(a.date))
-    .map(x=>`
+                ['Date', 'Expense', 'Amount', 'Note', 'Actions'],
+                e.slice()
+                    .sort((a, b) => b.date.localeCompare(a.date))
+                    .map(x => `
 <tr>
 <td>${fmtDate(x.date)}</td>
 <td>${esc(x.name)}</td>
@@ -1041,42 +1011,42 @@ Delete
 </td>
 </tr>
 `)
-);
-const prod = { Thekua: 0, Khasta: 0 };
-const sold = { Thekua: 0, Khasta: 0 };
+            );
+            const prod = { Thekua: 0, Khasta: 0 };
+            const sold = { Thekua: 0, Khasta: 0 };
 
-const prodPieces = { Thekua: 0, Khasta: 0 };
-const soldPieces = { Thekua: 0, Khasta: 0 };
+            const prodPieces = { Thekua: 0, Khasta: 0 };
+            const soldPieces = { Thekua: 0, Khasta: 0 };
 
-const revenue = s.reduce((a, x) => a + x.revenue, 0);           
-b.forEach(x => {
+            const revenue = s.reduce((a, x) => a + x.revenue, 0);
+            b.forEach(x => {
 
-    prod[x.product] =
-        (prod[x.product] || 0) + x.output;
+                prod[x.product] =
+                    (prod[x.product] || 0) + x.output;
 
-    prodPieces[x.product] =
-        (prodPieces[x.product] || 0) + (x.pieces || 0);
+                prodPieces[x.product] =
+                    (prodPieces[x.product] || 0) + (x.pieces || 0);
 
-});
+            });
 
-s.forEach(x => {
+            s.forEach(x => {
 
-    if (x.saleType === 'pieces') {
+                if (x.saleType === 'pieces') {
 
-        soldPieces[x.product] =
-            (soldPieces[x.product] || 0) + x.qty;
+                    soldPieces[x.product] =
+                        (soldPieces[x.product] || 0) + x.qty;
 
-    } else {
+                } else {
 
-        sold[x.product] =
-            (sold[x.product] || 0) + x.qty;
+                    sold[x.product] =
+                        (sold[x.product] || 0) + x.qty;
 
-    }
+                }
 
-});
+            });
             const batchRows = b.slice()
-.sort((a, b) => b.date.localeCompare(a.date))
-.map(x => `
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map(x => `
 <tr>
 <td>${fmtDate(x.date)}</td>
 <td>${esc(x.product)}</td>
@@ -1087,10 +1057,10 @@ s.forEach(x => {
 <td>${money(x.totalCost / (x.output || 1) * 1000)} / kg</td>
 </tr>
 `);
-$('#batchTable').innerHTML = table(
-['Date', 'Product', 'Output', 'Pieces', 'Time', 'Batch cost', 'Cost/kg'],
-batchRows
-);
+            $('#batchTable').innerHTML = table(
+                ['Date', 'Product', 'Output', 'Pieces', 'Time', 'Batch cost', 'Cost/kg'],
+                batchRows
+            );
             const saleRows = s.slice()
                 .sort((a, b) => b.date.localeCompare(a.date))
                 .map(x => `
@@ -1122,18 +1092,18 @@ batchRows
                 ...s.slice(-3).reverse().map(x => `<tr><td>Sale</td><td>${fmtDate(x.date)}</td><td>${esc(x.product)} · ${num(x.qty)} g · ${money(x.revenue)}</td></tr>`)
             ].slice(0, 6));
             $('#reportMetrics').innerHTML = metric('Sales revenue', money(revenue)) + metric('Estimated cost of goods sold', money(cogs)) + metric('Gross profit', money(gross)) + metric('Other expenses', money(otherExp)) + metric('Estimated net profit', money(net), 'Before any unrecorded costs');
-           $('#finishedTable').innerHTML = table(
-[
-'Product',
-'Produced (g)',
-'Sold (g)',
-'Balance (g)',
-'Produced (pcs)',
-'Sold (pcs)',
-'Balance (pcs)'
-],
+            $('#finishedTable').innerHTML = table(
+                [
+                    'Product',
+                    'Produced (g)',
+                    'Sold (g)',
+                    'Balance (g)',
+                    'Produced (pcs)',
+                    'Sold (pcs)',
+                    'Balance (pcs)'
+                ],
 
-['Thekua', 'Khasta'].map(product => `
+                ['Thekua', 'Khasta'].map(product => `
 
 <tr>
 
@@ -1144,23 +1114,23 @@ batchRows
 <td>${num(sold[product] || 0)}</td>
 
 <td>${num(
-(prod[product] || 0) -
-(sold[product] || 0)
-)}</td>
+                    (prod[product] || 0) -
+                    (sold[product] || 0)
+                )}</td>
 
 <td>${num(prodPieces[product] || 0)}</td>
 
 <td>${num(soldPieces[product] || 0)}</td>
 
 <td>${num(
-(prodPieces[product] || 0) -
-(soldPieces[product] || 0)
-)}</td>
+                    (prodPieces[product] || 0) -
+                    (soldPieces[product] || 0)
+                )}</td>
 
 </tr>
 
 `)
-);
+            );
             const ageRows = b.map(x => { const soldProduct = s.filter(y => y.product === x.product && y.date >= x.date).reduce((a, y) => a + y.qty, 0); const remaining = Math.max(0, x.output - soldProduct); const age = Math.floor((new Date(today()) - new Date(x.date + 'T00:00:00')) / 86400000); return `<tr><td>${fmtDate(x.date)}</td><td>${esc(x.product)}</td><td>${num(x.output)} g</td><td>${num(remaining)} g*</td><td>${age} days</td></tr>` });
             $('#ageTable').innerHTML = table(['Batch date', 'Product', 'Output', 'Estimated remaining', 'Age'], ageRows);
             $('#profitTable').innerHTML = table(['Metric', 'Amount'], [
@@ -1170,57 +1140,57 @@ batchRows
         function addIngredientRow() { const div = document.createElement('div'); div.className = 'ingredient-row'; div.innerHTML = `<select class="ingName" required><option value="">Choose material</option></select><input class="ingQty" type="number" min="0.001" step="any" placeholder="Qty (g/ml)" required><input class="ingNote" placeholder="Note (optional)"><button type="button" class="danger removeIng">×</button>`; $('#ingredients').append(div); loadMaterialOptions(div.querySelector('select')); div.querySelector('.removeIng').onclick = () => div.remove() }
         async function loadMaterialOptions(sel) {
 
-    const [p, b] = await Promise.all([
-        all('purchases'),
-        all('batches')
-    ]);
-console.log("Purchases Data:", p);
-    const mats = {};
+            const [p, b] = await Promise.all([
+                all('purchases'),
+                all('batches')
+            ]);
+            console.log("Purchases Data:", p);
+            const mats = {};
 
-    p.forEach(x => {
-        const k = x.name.toLowerCase();
+            p.forEach(x => {
+                const k = x.name.toLowerCase();
 
-        mats[k] ??= {
-            name: x.name,
-            qty: 0
-        };
+                mats[k] ??= {
+                    name: x.name,
+                    qty: 0
+                };
 
-        mats[k].qty += Number(x.qty || 0);
-    });
+                mats[k].qty += Number(x.qty || 0);
+            });
 
-    const consumed = {};
+            const consumed = {};
 
-    b.forEach(batch =>
-        (batch.ingredients || []).forEach(i => {
-            const k = i.name.toLowerCase();
+            b.forEach(batch =>
+                (batch.ingredients || []).forEach(i => {
+                    const k = i.name.toLowerCase();
 
-            consumed[k] =
-                (consumed[k] || 0) +
-                Number(i.qty || 0);
-        })
-    );
-
-    const availableMaterials =
-        Object.values(mats)
-            .filter(m =>
-                m.qty - (consumed[m.name.toLowerCase()] || 0) > 0
+                    consumed[k] =
+                        (consumed[k] || 0) +
+                        Number(i.qty || 0);
+                })
             );
 
-    sel.innerHTML =
-        '<option value="">Choose material</option>' +
-        availableMaterials.map(m =>
-            `<option value="${m.name}">${m.name}</option>`
-        ).join('');
-}function formObj(form) { return Object.fromEntries(new FormData(form).entries()) }
+            const availableMaterials =
+                Object.values(mats)
+                    .filter(m =>
+                        m.qty - (consumed[m.name.toLowerCase()] || 0) > 0
+                    );
+
+            sel.innerHTML =
+                '<option value="">Choose material</option>' +
+                availableMaterials.map(m =>
+                    `<option value="${m.name}">${m.name}</option>`
+                ).join('');
+        } function formObj(form) { return Object.fromEntries(new FormData(form).entries()) }
         $('#nav').addEventListener('click', e => { const btn = e.target.closest('button[data-tab]'); if (!btn) return; document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === btn)); document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.id === btn.dataset.tab)) });
         $('#purchaseForm').date.value = today(); $('#expenseForm').date.value = today(); $('#batchForm').date.value = today(); $('#saleForm').date.value = today();
         document.getElementById('saleType').addEventListener('change', function () {
 
-    document.getElementById('qtyLabel').textContent =
-        this.value === 'pieces'
-            ? 'Pieces Sold'
-            : 'Quantity sold (grams)';
-});
+            document.getElementById('qtyLabel').textContent =
+                this.value === 'pieces'
+                    ? 'Pieces Sold'
+                    : 'Quantity sold (grams)';
+        });
         let editingPurchaseId = null;
 
         $('#purchaseForm').onsubmit = async e => {
@@ -1260,387 +1230,387 @@ console.log("Purchases Data:", p);
             $('#savePurchaseBtn').textContent = 'Save purchase';
             $('#cancelPurchase').hidden = true;
 
-           await refresh();
+            await refresh();
 
-document.querySelectorAll('.ingName')
-  .forEach(sel => loadMaterialOptions(sel));
+            document.querySelectorAll('.ingName')
+                .forEach(sel => loadMaterialOptions(sel));
         };
         // Edit Purchase
-window.editPurchase = async function(id) {
-    const purchases = await all('purchases');
+        window.editPurchase = async function (id) {
+            const purchases = await all('purchases');
 
-    const purchase = purchases.find(x => x.id === Number(id));
+            const purchase = purchases.find(x => x.id === Number(id));
 
-    if (!purchase) {
-        alert('Purchase not found!');
-        return;
-    }
-
-    const form = $('#purchaseForm');
-
-    form.name.value = purchase.name;
-    form.qty.value = purchase.qty;
-    form.cost.value = purchase.cost;
-    form.date.value = purchase.date;
-    form.note.value = purchase.note || '';
-
-    editingPurchaseId = purchase.id;
-
-    $('#savePurchaseBtn').textContent = 'Update purchase';
-    $('#cancelPurchase').hidden = false;
-};
-
-// Delete Purchase
-window.deletePurchase = async function(id) {
-
-    const purchases = await all('purchases');
-    const purchase = purchases.find(
-        x => x.id === Number(id)
-    );
-
-    if (!purchase) {
-        alert('Purchase not found.');
-        return;
-    }
-
-    const batches = await all('batches');
-
-    let totalUsed = 0;
-
-    batches.forEach(batch => {
-
-        (batch.ingredients || []).forEach(ing => {
-
-            if (
-                ing.name.toLowerCase() ===
-                purchase.name.toLowerCase()
-            ) {
-
-                totalUsed += Number(ing.qty || 0);
-
+            if (!purchase) {
+                alert('Purchase not found!');
+                return;
             }
 
-        });
+            const form = $('#purchaseForm');
 
-    });
+            form.name.value = purchase.name;
+            form.qty.value = purchase.qty;
+            form.cost.value = purchase.cost;
+            form.date.value = purchase.date;
+            form.note.value = purchase.note || '';
 
-    const totalPurchased =
-        purchases
-            .filter(p =>
-                p.name.toLowerCase() ===
-                purchase.name.toLowerCase()
-            )
-            .reduce(
-                (sum, p) => sum + Number(p.qty || 0),
-                0
+            editingPurchaseId = purchase.id;
+
+            $('#savePurchaseBtn').textContent = 'Update purchase';
+            $('#cancelPurchase').hidden = false;
+        };
+
+        // Delete Purchase
+        window.deletePurchase = async function (id) {
+
+            const purchases = await all('purchases');
+            const purchase = purchases.find(
+                x => x.id === Number(id)
             );
 
-    const remainingAfterDelete =
-        totalPurchased -
-        purchase.qty -
-        totalUsed;
+            if (!purchase) {
+                alert('Purchase not found.');
+                return;
+            }
 
-    if (remainingAfterDelete < 0) {
+            const batches = await all('batches');
 
-        alert(
-            `Cannot delete this purchase.\n\n` +
-            `${purchase.name} has already been used in production.\n\n` +
-            `Used: ${num(totalUsed)} g/ml\n` +
-            `Stock would become negative.`
-        );
+            let totalUsed = 0;
 
-        return;
-    }
+            batches.forEach(batch => {
 
-    if (
-        !confirm(
-            'Are you sure you want to delete this purchase?'
-        )
-    ) {
-        return;
-    }
-console.log('DELETE CLICKED', id);
-   const { data, error } =
-    await supabaseClient
-        .from('purchases')
-        .delete()
-        .eq('id', Number(id))
-        .select();
+                (batch.ingredients || []).forEach(ing => {
 
-console.log('DELETE RESULT', data);
-console.log('DELETE ERROR', error);
+                    if (
+                        ing.name.toLowerCase() ===
+                        purchase.name.toLowerCase()
+                    ) {
 
-if (error) {
+                        totalUsed += Number(ing.qty || 0);
 
-    console.error(error);
+                    }
 
-    alert(
-        'Unable to delete purchase.'
-    );
+                });
 
-    return;
-}
-await refresh();
+            });
 
-alert(
-    'Purchase deleted successfully!'
-);
-};
-// Cancel Purchase Edit
-$('#cancelPurchase').onclick = () => {
-    editingPurchaseId = null;
+            const totalPurchased =
+                purchases
+                    .filter(p =>
+                        p.name.toLowerCase() ===
+                        purchase.name.toLowerCase()
+                    )
+                    .reduce(
+                        (sum, p) => sum + Number(p.qty || 0),
+                        0
+                    );
 
-    $('#purchaseForm').reset();
-    $('#purchaseForm').date.value = today();
+            const remainingAfterDelete =
+                totalPurchased -
+                purchase.qty -
+                totalUsed;
 
-    $('#savePurchaseBtn').textContent = 'Save purchase';
-    $('#cancelPurchase').hidden = true;
-};
-       
-let editingExpenseId = null;
+            if (remainingAfterDelete < 0) {
 
-$('#expenseForm').onsubmit = async e => {
-    e.preventDefault();
+                alert(
+                    `Cannot delete this purchase.\n\n` +
+                    `${purchase.name} has already been used in production.\n\n` +
+                    `Used: ${num(totalUsed)} g/ml\n` +
+                    `Stock would become negative.`
+                );
 
-    const x = formObj(e.target);
+                return;
+            }
 
-    const expenseData = {
-        name: x.name.trim(),
-        amount: Number(x.amount),
-        date: x.date,
-        note: x.note
-    };
+            if (
+                !confirm(
+                    'Are you sure you want to delete this purchase?'
+                )
+            ) {
+                return;
+            }
+            console.log('DELETE CLICKED', id);
+            const { data, error } =
+                await supabaseClient
+                    .from('purchases')
+                    .delete()
+                    .eq('id', Number(id))
+                    .select();
 
-    if (editingExpenseId !== null) {
-        await update('expenses', {
-            ...expenseData,
-            id: editingExpenseId
-        });
+            console.log('DELETE RESULT', data);
+            console.log('DELETE ERROR', error);
 
-        alert('Expense updated successfully!');
-    } else {
-        await addSupabase('expenses', expenseData);
+            if (error) {
 
-        alert('Expense saved successfully!');
-    }
+                console.error(error);
 
-    editingExpenseId = null;
+                alert(
+                    'Unable to delete purchase.'
+                );
 
-    e.target.reset();
-    e.target.date.value = today();
+                return;
+            }
+            await refresh();
 
-    $('#saveExpenseBtn').textContent = 'Save expense';
-    $('#cancelExpense').hidden = true;
+            alert(
+                'Purchase deleted successfully!'
+            );
+        };
+        // Cancel Purchase Edit
+        $('#cancelPurchase').onclick = () => {
+            editingPurchaseId = null;
 
-    await refresh();
-};
-// Edit Expense
-window.editExpense = async function(id) {
-    const expenses = await all('expenses');
+            $('#purchaseForm').reset();
+            $('#purchaseForm').date.value = today();
 
-    const expense = expenses.find(x => x.id === Number(id));
+            $('#savePurchaseBtn').textContent = 'Save purchase';
+            $('#cancelPurchase').hidden = true;
+        };
 
-    if (!expense) {
-        alert('Expense not found!');
-        return;
-    }
+        let editingExpenseId = null;
 
-    const form = $('#expenseForm');
+        $('#expenseForm').onsubmit = async e => {
+            e.preventDefault();
 
-    form.name.value = expense.name;
-    form.amount.value = expense.amount;
-    form.date.value = expense.date;
-    form.note.value = expense.note || '';
+            const x = formObj(e.target);
 
-    editingExpenseId = expense.id;
+            const expenseData = {
+                name: x.name.trim(),
+                amount: Number(x.amount),
+                date: x.date,
+                note: x.note
+            };
 
-    $('#saveExpenseBtn').textContent = 'Update expense';
-    $('#cancelExpense').hidden = false;
-};
+            if (editingExpenseId !== null) {
+                await update('expenses', {
+                    ...expenseData,
+                    id: editingExpenseId
+                });
 
-// Delete Expense
-window.deleteExpense = async function(id) {
+                alert('Expense updated successfully!');
+            } else {
+                await addSupabase('expenses', expenseData);
 
- if (!confirm('Are you sure you want to delete this expense?')) {
-   return;
- }
+                alert('Expense saved successfully!');
+            }
 
- const { error } = await supabaseClient
-   .from('expenses')
-   .delete()
-   .eq('id', Number(id))
-   .eq('business_id', currentBusinessId);
+            editingExpenseId = null;
 
- if (error) {
-   console.error(error);
-   alert('Unable to delete expense: ' + error.message);
-   return;
- }
+            e.target.reset();
+            e.target.date.value = today();
 
- await refresh();
+            $('#saveExpenseBtn').textContent = 'Save expense';
+            $('#cancelExpense').hidden = true;
 
- alert('Expense deleted successfully!');
-};
-// Cancel Expense Edit
-$('#cancelExpense').onclick = () => {
-    editingExpenseId = null;
+            await refresh();
+        };
+        // Edit Expense
+        window.editExpense = async function (id) {
+            const expenses = await all('expenses');
 
-    $('#expenseForm').reset();
-    $('#expenseForm').date.value = today();
+            const expense = expenses.find(x => x.id === Number(id));
 
-    $('#saveExpenseBtn').textContent = 'Save expense';
-    $('#cancelExpense').hidden = true;
-};
-window.deleteSale = async function(id) {
+            if (!expense) {
+                alert('Expense not found!');
+                return;
+            }
 
-    const sales = await all('sales');
+            const form = $('#expenseForm');
 
-    const sale = sales.find(
-        x => x.id === Number(id)
-    );
+            form.name.value = expense.name;
+            form.amount.value = expense.amount;
+            form.date.value = expense.date;
+            form.note.value = expense.note || '';
 
-    if (!sale) {
-        alert('Sale not found.');
-        return;
-    }
+            editingExpenseId = expense.id;
 
-    let message =
-        `Product: ${sale.product}\n` +
-        `Quantity: ${num(sale.qty)}\n`;
+            $('#saveExpenseBtn').textContent = 'Update expense';
+            $('#cancelExpense').hidden = false;
+        };
 
-    if (sale.saleType) {
-        message +=
-            `Type: ${sale.saleType}\n`;
-    }
+        // Delete Expense
+        window.deleteExpense = async function (id) {
 
-    message +=
-        '\nDo you want to delete this sale?';
+            if (!confirm('Are you sure you want to delete this expense?')) {
+                return;
+            }
 
-    if (!confirm(message)) {
-        return;
-    }
+            const { error } = await supabaseClient
+                .from('expenses')
+                .delete()
+                .eq('id', Number(id))
+                .eq('business_id', currentBusinessId);
 
-    const tx = db.transaction(
-        'sales',
-        'readwrite'
-    );
+            if (error) {
+                console.error(error);
+                alert('Unable to delete expense: ' + error.message);
+                return;
+            }
 
-    tx.objectStore('sales')
-        .delete(Number(id));
+            await refresh();
 
-    tx.oncomplete = async () => {
+            alert('Expense deleted successfully!');
+        };
+        // Cancel Expense Edit
+        $('#cancelExpense').onclick = () => {
+            editingExpenseId = null;
 
-        await refresh();
+            $('#expenseForm').reset();
+            $('#expenseForm').date.value = today();
 
-        alert(
-            'Sale deleted successfully!'
-        );
+            $('#saveExpenseBtn').textContent = 'Save expense';
+            $('#cancelExpense').hidden = true;
+        };
+        window.deleteSale = async function (id) {
 
-    };
+            const sales = await all('sales');
 
-    tx.onerror = () => {
+            const sale = sales.find(
+                x => x.id === Number(id)
+            );
 
-        alert(
-            'Unable to delete sale.'
-        );
+            if (!sale) {
+                alert('Sale not found.');
+                return;
+            }
 
-    };
+            let message =
+                `Product: ${sale.product}\n` +
+                `Quantity: ${num(sale.qty)}\n`;
 
-};
-   $('#addIngredient').onclick = addIngredientRow;
+            if (sale.saleType) {
+                message +=
+                    `Type: ${sale.saleType}\n`;
+            }
+
+            message +=
+                '\nDo you want to delete this sale?';
+
+            if (!confirm(message)) {
+                return;
+            }
+
+            const tx = db.transaction(
+                'sales',
+                'readwrite'
+            );
+
+            tx.objectStore('sales')
+                .delete(Number(id));
+
+            tx.oncomplete = async () => {
+
+                await refresh();
+
+                alert(
+                    'Sale deleted successfully!'
+                );
+
+            };
+
+            tx.onerror = () => {
+
+                alert(
+                    'Unable to delete sale.'
+                );
+
+            };
+
+        };
+        $('#addIngredient').onclick = addIngredientRow;
         $('#batchForm').onsubmit = async e => {
             e.preventDefault(); const x = formObj(e.target); const ingredients = [...document.querySelectorAll('.ingredient-row')].map(r => ({ name: r.querySelector('.ingName').value, qty: +r.querySelector('.ingQty').value })).filter(i => i.name && i.qty > 0); if (!ingredients.length) { alert('Add at least one ingredient.'); return }
             const p = await all('purchases'), b = await all('batches'); const consumed = {}; b.forEach(z => (z.ingredients || []).forEach(i => consumed[i.name.toLowerCase()] = (consumed[i.name.toLowerCase()] || 0) + i.qty));
-           for (const i of ingredients) {
+            for (const i of ingredients) {
 
-    const bought = p
-        .filter(z =>
-            z.name.toLowerCase() === i.name.toLowerCase()
-        )
-        .reduce((a, z) => a + z.qty, 0);
+                const bought = p
+                    .filter(z =>
+                        z.name.toLowerCase() === i.name.toLowerCase()
+                    )
+                    .reduce((a, z) => a + z.qty, 0);
 
-    const used =
-        consumed[i.name.toLowerCase()] || 0;
+                const used =
+                    consumed[i.name.toLowerCase()] || 0;
 
-    const available = bought - used;
+                const available = bought - used;
 
-    if (i.qty > available) {
+                if (i.qty > available) {
 
-        alert(
-            `${i.name} stock insufficient.\n\n` +
-            `Available: ${num(available)} g/ml\n` +
-            `Requested: ${num(i.qty)} g/ml`
-        );
+                    alert(
+                        `${i.name} stock insufficient.\n\n` +
+                        `Available: ${num(available)} g/ml\n` +
+                        `Requested: ${num(i.qty)} g/ml`
+                    );
 
-        return;
-    }
-} let ingredientCost = 0; for (const i of ingredients) { const pp = p.filter(z => z.name.toLowerCase() === i.name.toLowerCase()); const q = pp.reduce((a, z) => a + z.qty, 0), c = pp.reduce((a, z) => a + z.cost, 0); ingredientCost += i.qty * (q ? c / q : 0) }
+                    return;
+                }
+            } let ingredientCost = 0; for (const i of ingredients) { const pp = p.filter(z => z.name.toLowerCase() === i.name.toLowerCase()); const q = pp.reduce((a, z) => a + z.qty, 0), c = pp.reduce((a, z) => a + z.cost, 0); ingredientCost += i.qty * (q ? c / q : 0) }
             const ownerCost = (+x.minutes / 60) * (+x.ownerRate), totalCost = ingredientCost + ownerCost + (+x.paidLabour);
-          await addSupabase('batches', {
-    product: x.product,
-    date: x.date,
-    output: +x.output,
-    pieces: +x.pieces || 0,
-    minutes: +x.minutes,
-    ownerRate: +x.ownerRate,
-    paidLabour: +x.paidLabour,
-    ingredients,
-    totalCost,
-    ingredientCost,
-    ownerCost,
-    note: x.note || ''
-});
+            await addSupabase('batches', {
+                product: x.product,
+                date: x.date,
+                output: +x.output,
+                pieces: +x.pieces || 0,
+                minutes: +x.minutes,
+                ownerRate: +x.ownerRate,
+                paidLabour: +x.paidLabour,
+                ingredients,
+                totalCost,
+                ingredientCost,
+                ownerCost,
+                note: x.note || ''
+            });
             e.target.reset(); e.target.date.value = today(); $('#ingredients').innerHTML = ''; addIngredientRow(); await refresh(); alert(`Batch saved. Estimated batch cost: ${money(totalCost)}`);
         };
 
         let editingSaleId = null;
-        window.editSale = async function(id) {
+        window.editSale = async function (id) {
 
-    const sales = await all('sales');
+            const sales = await all('sales');
 
-    const sale = sales.find(
-        x => x.id === Number(id)
-    );
+            const sale = sales.find(
+                x => x.id === Number(id)
+            );
 
-    if (!sale) {
-        alert('Sale not found!');
-        return;
-    }
+            if (!sale) {
+                alert('Sale not found!');
+                return;
+            }
 
-    const form = $('#saleForm');
+            const form = $('#saleForm');
 
-    form.product.value = sale.product;
-    form.saleType.value =
-        sale.saleType || 'grams';
+            form.product.value = sale.product;
+            form.saleType.value =
+                sale.saleType || 'grams';
 
-    form.date.value = sale.date;
-    form.qty.value = sale.qty;
-    form.revenue.value = sale.revenue;
-    form.channel.value =
-        sale.channel || '';
+            form.date.value = sale.date;
+            form.qty.value = sale.qty;
+            form.revenue.value = sale.revenue;
+            form.channel.value =
+                sale.channel || '';
 
-    form.note.value =
-        sale.note || '';
+            form.note.value =
+                sale.note || '';
 
-    document
-        .getElementById('qtyLabel')
-        .textContent =
-            sale.saleType === 'pieces'
-            ? 'Pieces Sold'
-            : 'Quantity sold (grams)';
+            document
+                .getElementById('qtyLabel')
+                .textContent =
+                sale.saleType === 'pieces'
+                    ? 'Pieces Sold'
+                    : 'Quantity sold (grams)';
 
-    editingSaleId = sale.id;
+            editingSaleId = sale.id;
 
-    document.getElementById(
-        'saveSaleBtn'
-    ).textContent =
-        'Update Sale';
+            document.getElementById(
+                'saveSaleBtn'
+            ).textContent =
+                'Update Sale';
 
-    document.getElementById(
-        'cancelSale'
-    ).hidden = false;
+            document.getElementById(
+                'cancelSale'
+            ).hidden = false;
 
-};
+        };
 
         $('#saleForm').onsubmit = async e => {
             e.preventDefault();
@@ -1657,17 +1627,17 @@ window.deleteSale = async function(id) {
                 .filter(z => z.product === x.product && z.id !== editingSaleId)
                 .reduce((a, z) => a + z.qty, 0);
 
-            
+
 
             const saleData = {
-    product: x.product,
-    saleType: x.saleType,
-    date: x.date,
-    qty: +x.qty,
-    revenue: +x.revenue,
-    channel: x.channel,
-    note: x.note
-};
+                product: x.product,
+                saleType: x.saleType,
+                date: x.date,
+                qty: +x.qty,
+                revenue: +x.revenue,
+                channel: x.channel,
+                note: x.note
+            };
 
             if (editingSaleId !== null) {
                 await update('sales', {
@@ -1685,30 +1655,30 @@ window.deleteSale = async function(id) {
             e.target.date.value = today();
 
             $('#saleForm button[type="submit"]').textContent = 'Save sale';
-            
+
             await refresh();
         };
-        
+
         $('#cancelSale').onclick = () => {
 
-    editingSaleId = null;
+            editingSaleId = null;
 
-    $('#saleForm').reset();
+            $('#saleForm').reset();
 
-    $('#saleForm').date.value = today();
+            $('#saleForm').date.value = today();
 
-    document.getElementById('saleType').value =
-        'grams';
+            document.getElementById('saleType').value =
+                'grams';
 
-    document.getElementById('qtyLabel').textContent =
-        'Quantity sold (grams)';
+            document.getElementById('qtyLabel').textContent =
+                'Quantity sold (grams)';
 
-    document.getElementById('saveSaleBtn').textContent =
-        'Save sale';
+            document.getElementById('saveSaleBtn').textContent =
+                'Save sale';
 
-    $('#cancelSale').hidden = true;
+            $('#cancelSale').hidden = true;
 
-};
+        };
 
         function download(name, content, type) { const blob = new Blob([content], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href) }
         $('#backupBtn').onclick = async () => { const data = { app: 'Home Food Business Manager', version: 1, exportedAt: new Date().toISOString() }; for (const n of ['purchases', 'expenses', 'batches', 'sales']) data[n] = await all(n); download('business-backup-' + today() + '.json', JSON.stringify(data, null, 2), 'application/json') };
@@ -1719,48 +1689,48 @@ window.deleteSale = async function(id) {
         $('#exportPurchases').onclick = () => exportCSV('purchases', ['date', 'name', 'qty', 'cost', 'note'], 'purchases.csv');
         $('#exportBatches').onclick = () => exportCSV('batches', ['date', 'product', 'output', 'minutes', 'ingredientCost', 'ownerCost', 'paidLabour', 'totalCost', 'note'], 'batches.csv');
         $('#exportSales').onclick = () => exportCSV('sales', ['date', 'product', 'qty', 'revenue', 'channel', 'note'], 'sales.csv');
-       $('#clearData').onclick = async () => {
+        $('#clearData').onclick = async () => {
 
-  if (!confirm('Delete ALL business data? This cannot be undone.')) {
-    return;
-  }
+            if (!confirm('Delete ALL business data? This cannot be undone.')) {
+                return;
+            }
 
-  try {
+            try {
 
-    await supabaseClient
-      .from('sales')
-      .delete()
-      .eq('business_id', currentBusinessId);
+                await supabaseClient
+                    .from('sales')
+                    .delete()
+                    .eq('business_id', currentBusinessId);
 
-    await supabaseClient
-      .from('batches')
-      .delete()
-      .eq('business_id', currentBusinessId);
+                await supabaseClient
+                    .from('batches')
+                    .delete()
+                    .eq('business_id', currentBusinessId);
 
-    await supabaseClient
-      .from('expenses')
-      .delete()
-      .eq('business_id', currentBusinessId);
+                await supabaseClient
+                    .from('expenses')
+                    .delete()
+                    .eq('business_id', currentBusinessId);
 
-    await supabaseClient
-      .from('purchases')
-      .delete()
-      .eq('business_id', currentBusinessId);
+                await supabaseClient
+                    .from('purchases')
+                    .delete()
+                    .eq('business_id', currentBusinessId);
 
-    await refresh();
+                await refresh();
 
-    alert('All business data deleted successfully.');
+                alert('All business data deleted successfully.');
 
-  } catch (error) {
+            } catch (error) {
 
-    console.error(error);
+                console.error(error);
 
-    alert('Delete failed: ' + error.message);
+                alert('Delete failed: ' + error.message);
 
-  }
+            }
 
-};
-      // Local database initialization will be handled after login.
+        };
+        // Local database initialization will be handled after login.
     </script>
 </body>
 
