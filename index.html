@@ -1714,7 +1714,47 @@ window.deleteSale = async function(id) {
         $('#exportPurchases').onclick = () => exportCSV('purchases', ['date', 'name', 'qty', 'cost', 'note'], 'purchases.csv');
         $('#exportBatches').onclick = () => exportCSV('batches', ['date', 'product', 'output', 'minutes', 'ingredientCost', 'ownerCost', 'paidLabour', 'totalCost', 'note'], 'batches.csv');
         $('#exportSales').onclick = () => exportCSV('sales', ['date', 'product', 'qty', 'revenue', 'channel', 'note'], 'sales.csv');
-        $('#clearData').onclick = async () => { if (confirm('Permanently delete all app data in this browser? Download a backup first.')) { for (const k of ['purchases', 'expenses', 'batches', 'sales']) await clearStore(k); await refresh(); alert('All app data deleted.') } };
+       $('#clearData').onclick = async () => {
+
+  if (!confirm('Delete ALL business data? This cannot be undone.')) {
+    return;
+  }
+
+  try {
+
+    await supabaseClient
+      .from('sales')
+      .delete()
+      .eq('business_id', currentBusinessId);
+
+    await supabaseClient
+      .from('batches')
+      .delete()
+      .eq('business_id', currentBusinessId);
+
+    await supabaseClient
+      .from('expenses')
+      .delete()
+      .eq('business_id', currentBusinessId);
+
+    await supabaseClient
+      .from('purchases')
+      .delete()
+      .eq('business_id', currentBusinessId);
+
+    await refresh();
+
+    alert('All business data deleted successfully.');
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert('Delete failed: ' + error.message);
+
+  }
+
+};
       // Local database initialization will be handled after login.
     </script>
 </body>
