@@ -1457,24 +1457,27 @@ window.editExpense = async function(id) {
 
 // Delete Expense
 window.deleteExpense = async function(id) {
-    if (!confirm('Are you sure you want to delete this expense?')) {
-        return;
-    }
 
-    const tx = db.transaction('expenses', 'readwrite');
+ if (!confirm('Are you sure you want to delete this expense?')) {
+   return;
+ }
 
-    tx.objectStore('expenses').delete(Number(id));
+ const { error } = await supabaseClient
+   .from('expenses')
+   .delete()
+   .eq('id', Number(id))
+   .eq('business_id', currentBusinessId);
 
-    tx.oncomplete = async () => {
-        await refresh();
-        alert('Expense deleted successfully!');
-    };
+ if (error) {
+   console.error(error);
+   alert('Unable to delete expense: ' + error.message);
+   return;
+ }
 
-    tx.onerror = () => {
-        alert('Unable to delete expense.');
-    };
+ await refresh();
+
+ alert('Expense deleted successfully!');
 };
-
 // Cancel Expense Edit
 $('#cancelExpense').onclick = () => {
     editingExpenseId = null;
