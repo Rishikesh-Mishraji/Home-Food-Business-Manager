@@ -1174,7 +1174,7 @@ batchRows
         all('purchases'),
         all('batches')
     ]);
-
+console.log("Purchases Data:", p);
     const mats = {};
 
     p.forEach(x => {
@@ -1261,6 +1261,9 @@ batchRows
             $('#cancelPurchase').hidden = true;
 
             await refresh();
+            $('#ingredients').innerHTML = '';
+
+addIngredientRow();
         };
         // Edit Purchase
 window.editPurchase = async function(id) {
@@ -1654,8 +1657,7 @@ window.deleteSale = async function(id) {
                 .filter(z => z.product === x.product && z.id !== editingSaleId)
                 .reduce((a, z) => a + z.qty, 0);
 
-            if (+x.qty > produced - already &&
-                !confirm('Sale is greater than recorded finished stock. Save anyway?')) return;
+            
 
             const saleData = {
     product: x.product,
